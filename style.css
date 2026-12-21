@@ -1,0 +1,381 @@
+/* ==========================================================
+   MES LISTES MOUZIIIK : design Y2K / futuriste (argenté + fluo)
+   Un seul fichier de style pour toutes les pages, navbar comprise.
+   ========================================================== */
+
+:root{
+	--accent: #ff2bd6;        /* couleur fluo de la page (changée par page plus bas) */
+	--encre: #1b1f33;         /* texte foncé */
+	--argent-clair: #f4f6fb;
+	--argent: #c9cfdb;
+	--argent-fonce: #6d7589;
+}
+
+/* Une couleur fluo par liste */
+.c1, body.liste-1{ --accent: #00e5ff; }  /* cocorico     : cyan   */
+.c2, body.liste-2{ --accent: #ff7a1a; }  /* big goumin   : orange */
+.c3, body.liste-3{ --accent: #ff2bd6; }  /* que du love  : rose   */
+.c4, body.liste-4{ --accent: #b8ff1f; }  /* en ce moment : lime   */
+.c5, body.liste-5{ --accent: #9d6bff; }  /* ça dance !   : violet */
+
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+
+body{
+	min-height: 100vh;
+	font-family: "Exo 2", "Trebuchet MS", sans-serif;
+	font-weight: 500;
+	color: var(--encre);
+	/* Argent métallique + reflets irisés */
+	background:
+		radial-gradient(circle at 12% 18%, rgba(0, 229, 255, 0.40), transparent 38%),
+		radial-gradient(circle at 88% 12%, rgba(255, 43, 214, 0.32), transparent 38%),
+		radial-gradient(circle at 72% 88%, rgba(184, 255, 31, 0.32), transparent 40%),
+		linear-gradient(160deg, #dfe3ee 0%, #9aa2b5 45%, #cfd5e3 70%, #8189a0 100%);
+	background-attachment: fixed;
+	isolation: isolate;
+}
+
+/* Quadrillage futuriste en filigrane */
+body::before{
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+	background-size: 44px 44px;
+	-webkit-mask-image: linear-gradient(#000, transparent 90%);
+	mask-image: linear-gradient(#000, transparent 90%);
+}
+
+main{
+	position: relative;
+	max-width: 40rem;
+	margin: 0 auto;
+	padding: 2.5rem 1rem 7rem;   /* de la place en bas pour la navbar */
+}
+
+/* Étoiles à 4 branches (déco Y2K) */
+main::before,
+main::after{
+	content: "";
+	position: absolute;
+	background: var(--accent);
+	clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+	filter: drop-shadow(0 0 6px var(--accent));
+	animation: scintille 2.6s ease-in-out infinite alternate;
+}
+main::before{ width: 2.2rem; height: 2.2rem; top: 2rem; left: 0.2rem; }
+main::after{ width: 1.4rem; height: 1.4rem; top: 7rem; right: 0.6rem; animation-delay: 1.2s; }
+
+/* ---------- En-tête : CD + titre chromé ---------- */
+
+.entete{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 2rem;
+	text-align: center;
+}
+
+.cd{
+	position: relative;
+	width: clamp(6rem, 22vw, 8.5rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: conic-gradient(from 0deg,
+		#f4f6fb, #7fefff, #ffb3f0, #e7ffa6, #f4f6fb,
+		#aab2c5, #f4f6fb, #7fefff, #ffb3f0, #f4f6fb);
+	box-shadow:
+		0 0 0 3px #fff,
+		0 0 0 4px var(--argent-fonce),
+		0 8px 24px rgba(40, 50, 90, 0.35),
+		0 0 30px var(--accent);
+	animation: tourne 7s linear infinite;
+	animation-play-state: paused;     /* tourne seulement quand une chanson joue */
+}
+.cd.toujours{ animation-play-state: running; }
+body.en-lecture .cd{ animation-play-state: running; }
+
+.cd::after{                           /* trou central */
+	content: "";
+	position: absolute;
+	inset: 40%;
+	border-radius: 50%;
+	background: radial-gradient(circle, #fff, #cfd5e3);
+	box-shadow: inset 0 0 0 2px var(--argent-fonce);
+}
+
+.etiquette{
+	padding: 0.25rem 0.9rem;
+	font-family: "Audiowide", sans-serif;
+	font-size: 0.8rem;
+	letter-spacing: 0.15em;
+	color: var(--encre);
+	background: var(--accent);
+	border: 2px solid #fff;
+	border-radius: 999px;
+	box-shadow: 0 0 14px var(--accent), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+h1{
+	font-family: "Audiowide", sans-serif;
+	font-weight: 400;
+	font-size: clamp(2.4rem, 9vw, 4.6rem);
+	line-height: 1.05;
+	/* Effet chrome : dégradé argenté avec une "ligne d'horizon" sombre */
+	background-image: linear-gradient(180deg, #ffffff 0%, #e8ecf5 38%, #7d869c 50%, #dfe4ef 56%, #ffffff 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	filter:
+		drop-shadow(0 0 1px var(--encre))
+		drop-shadow(0 2px 0 var(--encre))
+		drop-shadow(0 0 14px var(--accent));
+}
+
+/* ---------- Panneaux chromés ---------- */
+
+.liste,
+.menu-listes{
+	list-style: none;
+	padding: 0.8rem;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(205, 211, 226, 0.78));
+	border: 2px solid #fff;
+	border-radius: 1.6rem;
+	box-shadow:
+		0 0 0 1px var(--argent-fonce),
+		0 12px 32px rgba(40, 50, 90, 0.30),
+		inset 0 2px 0 #fff,
+		inset 0 -4px 10px rgba(120, 130, 160, 0.35);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+
+.liste{ display: grid; gap: 0.6rem; }
+.menu-listes{ display: grid; gap: 0.7rem; }
+
+/* ---------- Page d'accueil : les 5 listes ---------- */
+
+.carte{
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.8rem 1rem;
+	color: var(--encre);
+	text-decoration: none;
+	background: linear-gradient(180deg, #fff, #e3e7f1);
+	border: 2px solid #fff;
+	border-radius: 999px;
+	box-shadow: 0 0 0 1px var(--argent-fonce), 0 4px 10px rgba(40, 50, 90, 0.25);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carte:hover,
+.carte:focus-visible{
+	transform: translateY(-2px) scale(1.02);
+	box-shadow: 0 0 0 1px var(--argent-fonce), 0 0 20px var(--accent), 0 6px 14px rgba(40, 50, 90, 0.3);
+	outline: none;
+}
+
+.num{
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 2.6rem;
+	height: 2.6rem;
+	font-family: "Audiowide", sans-serif;
+	font-size: 1.1rem;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 30% 25%, #fff 0, rgba(255, 255, 255, 0) 38%),
+		var(--accent);
+	box-shadow: 0 0 12px var(--accent), inset 0 -4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.nom{
+	flex: 1;
+	font-family: "Audiowide", sans-serif;
+	font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+}
+
+.fleche{
+	font-family: "Audiowide", sans-serif;
+	font-size: 1.3rem;
+	color: var(--argent-fonce);
+}
+
+/* ---------- Pages de listes : les 3 chansons ---------- */
+
+.piste{
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 0.9rem;
+	padding: 0.7rem 0.9rem;
+	background: linear-gradient(180deg, #fff, #e3e7f1);
+	border: 2px solid #fff;
+	border-radius: 1.2rem;
+	box-shadow: 0 0 0 1px var(--argent-fonce), 0 4px 10px rgba(40, 50, 90, 0.2);
+	transition: box-shadow 0.2s ease;
+}
+
+.piste.joue{
+	box-shadow: 0 0 0 2px var(--accent), 0 0 22px var(--accent), 0 4px 10px rgba(40, 50, 90, 0.2);
+}
+
+/* Bouton play : bulle glossy fluo */
+.play{
+	width: 3.4rem;
+	height: 3.4rem;
+	display: grid;
+	place-items: center;
+	font-size: 1.1rem;
+	color: var(--encre);
+	cursor: pointer;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 30% 25%, #fff 0, rgba(255, 255, 255, 0) 38%),
+		var(--accent);
+	box-shadow:
+		0 0 0 1px var(--encre),
+		0 0 14px var(--accent),
+		inset 0 -5px 8px rgba(0, 0, 0, 0.2);
+	transition: transform 0.12s ease;
+}
+.play::before{ content: "▶"; padding-left: 0.15rem; }
+.piste.joue .play::before{ content: "❚❚"; padding-left: 0; font-size: 0.95rem; letter-spacing: -0.1em; }
+.play:hover{ transform: scale(1.08); }
+.play:active{ transform: scale(0.95); }
+.play:focus-visible{ outline: 3px solid var(--encre); outline-offset: 3px; }
+
+.titre{
+	display: block;
+	font-weight: 700;
+	font-size: 1.1rem;
+	line-height: 1.2;
+}
+
+/* Barre de progression (clique dessus pour avancer dans la chanson) */
+.barre{
+	height: 0.55rem;
+	margin-top: 0.5rem;
+	overflow: hidden;
+	cursor: pointer;
+	border-radius: 999px;
+	background: rgba(27, 31, 51, 0.18);
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.barre i{
+	display: block;
+	height: 100%;
+	width: var(--p, 0%);
+	background: linear-gradient(90deg, var(--accent), #fff);
+	box-shadow: 0 0 8px var(--accent);
+}
+
+/* Égaliseur qui danse pendant la lecture */
+.egal{
+	display: flex;
+	align-items: flex-end;
+	gap: 3px;
+	height: 1.7rem;
+}
+.egal i{
+	width: 4px;
+	height: 25%;
+	border-radius: 2px;
+	background: var(--accent);
+	box-shadow: 0 0 6px var(--accent);
+}
+.piste.joue .egal i{ animation: egal 0.7s ease-in-out infinite alternate; }
+.piste.joue .egal i:nth-child(2){ animation-delay: 0.15s; }
+.piste.joue .egal i:nth-child(3){ animation-delay: 0.3s; }
+.piste.joue .egal i:nth-child(4){ animation-delay: 0.45s; }
+
+/* Si le fichier audio n'est pas trouvé */
+.piste.manquant .titre::after{
+	content: " — fichier audio introuvable";
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: #c0143c;
+}
+
+/* ---------- Navbar : capsule chromée fixée en bas ---------- */
+
+#navbar{
+	position: fixed;
+	left: 50%;
+	bottom: 1rem;
+	transform: translateX(-50%);
+	z-index: 10;
+	display: flex;
+	gap: 0.3rem;
+	padding: 0.35rem;
+	font-family: "Audiowide", sans-serif;
+	font-size: 0.85rem;
+	background: linear-gradient(180deg, #fff, #cfd5e3 50%, #aeb6c9);
+	border: 2px solid #fff;
+	border-radius: 999px;
+	box-shadow:
+		0 0 0 1px var(--argent-fonce),
+		0 8px 22px rgba(30, 40, 80, 0.4),
+		0 0 18px var(--accent);
+}
+
+#navbar a{
+	padding: 0.55rem 1.1rem;
+	color: var(--encre);
+	text-decoration: none;
+	white-space: nowrap;
+	border-radius: 999px;
+	background: linear-gradient(180deg, #fff, #e1e5ef);
+	box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(40, 50, 90, 0.3);
+	transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+
+#navbar a:first-child::before{ content: "◀\00a0"; }
+#navbar a:last-child::after{ content: "\00a0▶"; }
+
+#navbar a:hover,
+#navbar a:focus-visible{
+	background: var(--accent);
+	box-shadow: 0 0 14px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+	outline: none;
+}
+
+/* Le bouton home ressort en fluo */
+#navbar a[href="index.html"]{
+	background:
+		radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0) 45%),
+		var(--accent);
+	box-shadow: 0 0 12px var(--accent), inset 0 -3px 6px rgba(0, 0, 0, 0.18);
+}
+#navbar a[href="index.html"]::before{ content: "⌂\00a0"; }
+
+/* ---------- Animations ---------- */
+
+@keyframes tourne{ to{ transform: rotate(360deg); } }
+
+@keyframes egal{
+	from{ height: 20%; }
+	to{ height: 100%; }
+}
+
+@keyframes scintille{
+	from{ opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+	to{ opacity: 1; transform: scale(1.1) rotate(25deg); }
+}
+
+@media (prefers-reduced-motion: reduce){
+	*, *::before, *::after{ animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 26rem){
+	#navbar a{ padding: 0.5rem 0.8rem; }
+}
