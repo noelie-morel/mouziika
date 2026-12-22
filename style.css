@@ -94,11 +94,8 @@ main::after{ width: 1.4rem; height: 1.4rem; top: 7rem; right: 0.6rem; animation-
 		0 0 0 4px var(--argent-fonce),
 		0 8px 24px rgba(40, 50, 90, 0.35),
 		0 0 30px var(--accent);
-	animation: tourne 7s linear infinite;
-	animation-play-state: paused;     /* tourne seulement quand une chanson joue */
+	animation: tourne 7s linear infinite;   /* le CD tourne en permanence */
 }
-.cd.toujours{ animation-play-state: running; }
-body.en-lecture .cd{ animation-play-state: running; }
 
 .cd::after{                           /* trou central */
 	content: "";
@@ -259,6 +256,14 @@ h1{
 	font-weight: 700;
 	font-size: 1.1rem;
 	line-height: 1.2;
+}
+
+.artiste{
+	display: block;
+	margin-top: 0.15rem;
+	font-size: 0.85rem;
+	font-weight: 500;
+	color: #4a5168;
 }
 
 /* Barre de progression (clique dessus pour avancer dans la chanson) */
